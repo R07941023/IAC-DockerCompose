@@ -19,6 +19,11 @@ services:
     container_name: gitlab
     restart: "no"
     hostname: "gitlab"
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "3"
     volumes:
       - nfs_storage:/mnt
     networks:
