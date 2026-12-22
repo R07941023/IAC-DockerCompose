@@ -17,7 +17,7 @@ services:
   gitlab:
     image: gitlab/gitlab-ce:17.0.1-ce.0
     container_name: gitlab
-    restart: always
+    restart: "no"
     hostname: "gitlab"
     volumes:
       - nfs_storage:/mnt
@@ -37,7 +37,7 @@ services:
   gitlab-runner:
     image: gitlab/gitlab-runner:latest
     container_name: gitlab-runner
-    restart: always
+    restart: "no"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - runner-config:/etc/gitlab-runner
